@@ -1,5 +1,13 @@
 # LLaVA Implementation
 
+**[Try the interactive demo](https://prashant-ambati.github.io/llava-implementation/)** · [Demo source](docs/demo.js) · No sign-in required
+
+Explore how image resolution and patch size affect the context budget of a vision-language model.
+
+This calculator assumes a square image, one token per patch and no pooling or special tokens. The linked Space hosts the separate model interface.
+
+Run locally with `python3 -m http.server 8000 --directory docs` and open http://localhost:8000.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
 [![Gradio](https://img.shields.io/badge/Gradio-4.44.1-orange.svg)](https://gradio.app/)
