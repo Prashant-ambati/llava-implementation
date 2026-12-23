@@ -1,6 +1,6 @@
 # LLaVA Implementation
 
-**[Try the interactive demo](https://prashant-ambati.github.io/llava-implementation/)** · [Demo source](docs/demo.js) · No sign-in required
+[Showcase](https://prashant-ambati.github.io/Prashant-ambati/showcases/vision-token-lab/) · **[Open live app](https://prashant-ambati.github.io/llava-implementation/)** · [App source](docs/demo.js) · No sign-in required
 
 Explore how image resolution and patch size affect the context budget of a vision-language model.
 
@@ -262,3 +262,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - GitHub Issues: [Report a bug](https://github.com/Prashant-ambati/llava-implementation/issues)
 - Email: prashantambati12@gmail.com
+
+## Browser workspace
+
+Use the run library to save up to 12 reports in this browser and compare them side by side. Export a current run as CSV or JSON, or import a JSON report from this app. Reports include entered text and results. Review them before sharing. Uploaded image pixels are excluded.

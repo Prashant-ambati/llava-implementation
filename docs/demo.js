@@ -106,6 +106,7 @@ field('patch', 'Patch width', '14', ['14', '16', '28'])
 slider('images', 'Images', 1, 1, 8)
 slider('text', 'Text tokens', 512, 0, 4096, 128)
 field('ctx', 'Context window', '4096', ['2048', '4096', '8192', '16384'])
+slider('reserve', 'Requested answer tokens', 512, 0, 4096, 64)
 function render() {
   const n = Math.ceil(num('res') / num('patch')),
     v = n * n * num('images'),
@@ -141,6 +142,19 @@ function render() {
     '<text x="146" y="64" fill="white">' +
     n * n +
     ' tokens / image</text></svg>'
+  const free = cap - num('text') - num('reserve')
+  out.innerHTML +=
+    '<p>' +
+    (free < v ? 'Requested answer does not fit' : 'Answer fits') +
+    ' · maximum images by resolution</p>' +
+    [224, 336, 448, 672]
+      .map(
+        (s) =>
+          s +
+          ' px → ' +
+          Math.max(0, Math.floor(free / Math.ceil(s / num('patch')) ** 2)),
+      )
+      .join('<br>')
 }
 
 render()
