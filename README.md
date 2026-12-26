@@ -4,7 +4,11 @@
 
 Explore how image resolution and patch size affect the context budget of a vision-language model.
 
-This calculator assumes a square image, one token per patch and no pooling or special tokens. The linked Space hosts the separate model interface.
+This calculator runs entirely in the browser. It assumes a square image, one token per patch and no pooling or special tokens. It does not perform model inference or upload an image. The linked Space is a separate model interface.
+
+### Worked token-budget example
+
+At the default 336 px resolution and 14 px patch width, the grid is 24 × 24, giving 576 tokens for one image. With 512 text tokens and a 4,096-token context, 1,088 tokens are used and 3,008 remain for output. Reserving 512 answer tokens leaves a total image-token budget of 3,072 after subtracting text and answer tokens, enough for five 336 px images under these assumptions. At 672 px, each image takes 2,304 tokens, so only one fits. Real models may resize or compress images and add special tokens; consult the model's processor for its actual count.
 
 Run locally with `python3 -m http.server 8000 --directory docs` and open http://localhost:8000.
 
@@ -15,7 +19,7 @@ Run locally with `python3 -m http.server 8000 --directory docs` and open http://
 
 ## 📝 About
 
-This project is an implementation of LLaVA (Large Language and Vision Assistant), a powerful multimodal AI model that combines vision and language understanding. Here's what makes this implementation special:
+This repository contains an experimental LLaVA (Large Language and Vision Assistant) integration and a lightweight visual-token calculator. The following describe the intended model functionality, not verified inference results.
 
 ### 🎯 Key Features
 
@@ -26,10 +30,9 @@ This project is an implementation of LLaVA (Large Language and Vision Assistant)
   - Support for various image types and formats
 
 - **Model Architecture**
-  - CLIP ViT vision encoder for robust image understanding
-  - TinyLlama language model for efficient text generation
-  - Custom projection layer for vision-language alignment
-  - Memory-optimized for deployment on various platforms
+  - Configured model: `liuhaotian/llava-v1.5-7b` (`src/configs/settings.py`)
+  - Transformers processor and model wrapper (`src/models/llava_model.py`)
+  - CPU/CUDA device selection; confirm actual compatibility before deployment
 
 - **User Interface**
   - Modern Gradio-based web interface
@@ -78,17 +81,15 @@ This project is an implementation of LLaVA (Large Language and Vision Assistant)
 
 ### 🔄 Project Status
 
-- **Current Version**: 1.0.0
-- **Active Development**: Yes
-- **Production Ready**: Yes
+- **Package Version**: 0.1.0 (see `pyproject.toml`)
+- **Status**: Experimental model integration; the browser calculator is a separate reproducible demo.
+- **Production Readiness**: Not established. Model startup and inference require integration testing.
 - **Community Support**: Open for contributions
 
 ### 📊 Performance
 
-- **Model Size**: Optimized for CPU deployment
-- **Response Time**: Real-time processing
-- **Memory Usage**: Efficient resource utilization
-- **Scalability**: Ready for production deployment
+- **Model Size**: Determined by the configured checkpoint
+- **Response Time / Memory / Scalability**: Not benchmarked here; results depend on the model, hardware and generation settings.
 
 ### 🤝 Community
 
@@ -122,8 +123,8 @@ This project is an implementation of LLaVA (Large Language and Vision Assistant)
   - Responsive design
 
 - **Advanced AI Capabilities**
-  - CLIP ViT-L/14 vision encoder
-  - Vicuna-7B language model
+  - LLaVA-style model integration
+  - Model configuration is in `src/configs/settings.py`
   - Multimodal understanding
   - Natural conversation flow
 
@@ -183,12 +184,14 @@ pip install -r requirements.txt
 
 ### Running Locally
 
-1. Start the development server:
+1. From the repository root, start the experimental model service as a module (the source uses relative imports):
 ```bash
-python src/api/app.py
+python -m src.api.app
 ```
 
-2. Open your browser and navigate to:
+The current API initializer and model wrapper have different constructor signatures. Resolve that integration mismatch and verify model loading before treating this service as working. The static calculator above does not require this service or model weights.
+
+2. If the service starts, open:
 ```
 http://localhost:7860
 ```
@@ -197,11 +200,9 @@ http://localhost:7860
 
 ### Hugging Face Spaces
 
-The application is deployed on Hugging Face Spaces:
+The repository links to a separate Hugging Face Space:
 - [Live Demo](https://huggingface.co/spaces/Prashant26am/llava-chat)
-- Automatic deployment from main branch
-- Free GPU resources
-- Public API access
+- Deployment and availability depend on the linked Space and successful CI; this README does not establish current inference availability.
 
 ### Local Deployment
 
@@ -210,8 +211,8 @@ For local deployment:
 # Build the application
 python -m build
 
-# Run with production settings
-python src/api/app.py --production
+# Run the experimental service from the repository root
+python -m src.api.app
 ```
 
 ## 📚 Documentation
